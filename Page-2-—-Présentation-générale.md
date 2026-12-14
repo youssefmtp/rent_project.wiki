@@ -1,13 +1,30 @@
 <html><body>
-<!--StartFragment--><h1><span>1. Présentation générale du projet</span></h1><h2><span>1.1. Contexte du projet</span></h2><p><span>Le projet </span><strong><span>BFB Rental</span></strong><span> est une application de gestion de location de véhicules. Son objectif est de faciliter la gestion des clients, des véhicules et des contrats de location au sein d'une entreprise de location automobile.</span></p><p><span>L'application permet de centraliser les informations et de gérer les principales opérations liées à la location de véhicules. Elle vise à rendre le système plus organisé, fiable et facile à maintenir.</span></p><h2><span>1.2. Objectifs du projet</span></h2><p><span>Les principaux objectifs de BFB Rental sont :</span></p><ul><li><p><span>Gérer les informations des clients.</span></p></li><li><p><span>Gérer le parc de véhicules disponibles à la location.</span></p></li><li><p><span>Créer et suivre les contrats de location.</span></p></li><li><p><span>Contrôler la disponibilité des véhicules.</span></p></li><li><p><span>Gérer les événements liés aux véhicules, comme les pannes.</span></p></li><li><p><span>Faciliter le suivi des locations et des retards.</span></p></li><li><p><span>Garantir la cohérence des données grâce à des règles métier.</span></p></li></ul><h2><span>1.3. Périmètre fonctionnel</span></h2><p><span>L'application s'organise autour de plusieurs éléments principaux :</span></p>
-Élément | Description
+<!--StartFragment--><h1><span>Présentation générale</span></h1><h2><span>1. Présentation du projet</span></h2><p><strong><span>BFB Rental</span></strong><span> est une application de gestion de location de véhicules.</span></p><p><span>Elle a pour objectif de faciliter les opérations d'une agence de location en centralisant les informations relatives aux clients, aux véhicules et aux contrats.</span></p><p><span>L'application permet de gérer le cycle de vie d'une location, depuis la création du contrat jusqu'à sa clôture.</span></p><h2><span>2. Objectifs fonctionnels</span></h2><p><span>Les principaux objectifs sont :</span></p><ul><li><p><span>Gérer les informations des clients.</span></p></li><li><p><span>Gérer le parc automobile.</span></p></li><li><p><span>Enregistrer les véhicules disponibles.</span></p></li><li><p><span>Créer et suivre les contrats de location.</span></p></li><li><p><span>Vérifier la disponibilité des véhicules.</span></p></li><li><p><span>Gérer les retards de restitution.</span></p></li><li><p><span>Prendre en compte les événements liés aux véhicules, notamment les pannes.</span></p></li></ul><h2><span>3. Périmètre fonctionnel</span></h2>
+Domaine | Fonctionnalités
 -- | --
-Clients | Enregistrement et gestion des informations des clients.
-Véhicules | Gestion des véhicules et de leur disponibilité.
-Contrats | Création et suivi des contrats de location.
-Retards | Suivi des locations dont la date de retour est dépassée.
-Pannes | Prise en compte des problèmes pouvant rendre un véhicule indisponible.
+Clients | Création, consultation, modification et suppression
+Véhicules | Gestion des véhicules et de leur disponibilité
+Contrats | Création, consultation, modification et clôture
+Retards | Détection et suivi des contrats en retard
+Pannes | Gestion de l'indisponibilité des véhicules
 
-<p><span>Ces fonctionnalités constituent le périmètre métier principal de l'application.</span></p><h2><span>1.4. Technologies utilisées</span></h2><p><span>Le projet s'appuie sur un environnement de développement Java et sur des technologies de l'écosystème Spring.</span></p><p><span>Les technologies envisagées dans la documentation sont :</span></p><ul><li><p><strong><span>Java 21</span></strong><span> : langage de programmation.</span></p></li><li><p><strong><span>Spring Boot</span></strong><span> : création de l'application backend.</span></p></li><li><p><strong><span>Spring Data JPA</span></strong><span> : gestion de la persistance des données.</span></p></li><li><p><strong><span>H2</span></strong><span> : base de données relationnelle.</span></p></li><li><p><strong><span>Maven</span></strong><span> : gestion des dépendances et compilation.</span></p></li><li><p><strong><span>Lombok</span></strong><span> : réduction du code répétitif.</span></p></li><li><p><strong><span>JUnit et Mockito</span></strong><span> : réalisation des tests.</span></p></li></ul><p><em><span>La liste exacte des technologies et leurs versions doit être confirmée à partir du fichier de configuration du projet.</span></em></p><h2><span>1.5. Architecture générale</span></h2><p><span>L'application repose sur une organisation en couches afin de séparer les responsabilités :</span></p><ul><li><p><strong><span>Interfaces</span></strong><span> : reçoit les requêtes et expose les fonctionnalités de l'application.</span></p></li><li><p><strong><span>Business</span></strong><span> : contient les règles métier et les traitements principaux.</span></p></li><li><p><strong><span>Infrastructures</span></strong><span> : prend en charge les aspects techniques, notamment l'accès aux données.</span></p></li></ul><p><span>Cette séparation permet de mieux organiser le code, de faciliter les tests et de rendre l'application plus facile à faire évoluer.</span></p><h2><span>1.6. Conclusion</span></h2><p><span>BFB Rental est un projet de gestion de location de véhicules dont l'objectif est de centraliser les opérations essentielles d'une agence de location.</span></p><p><span>L'organisation en couches permet de distinguer les aspects techniques des règles métier. Cette approche constitue une base claire pour maintenir et faire évoluer l'application.</span></p><!--EndFragment-->
+<html><body>
+<!--StartFragment--><h2><span>4. Technologies utilisées</span></h2>
+Technologie | Utilisation
+-- | --
+Java 21 | Langage de programmation
+Spring Boot | Framework applicatif pour développer le backend
+Spring Data JPA | Gestion de la persistance et des accès aux données
+H2 | Base de données relationnelle
+Lombok | Réduction du code répétitif
+Maven | Gestion du projet et des dépendances
+JUnit | Tests unitaires
+Mockito | Simulation des dépendances pour les tests
+
+<p><span>Ces technologies permettent de développer une application backend structurée, de gérer les données et de vérifier le bon fonctionnement des fonctionnalités grâce aux tests.</span></p><!--EndFragment-->
+</body>
+</html>
+
+<h2><span>5. Organisation fonctionnelle</span></h2><p><span>L'application repose principalement sur trois objets métier :</span></p><ul><li><p><strong><span>Client</span></strong><span> : représente une personne pouvant louer un véhicule.</span></p></li><li><p><strong><span>Véhicule</span></strong><span> : représente un véhicule du parc automobile.</span></p></li><li><p><strong><span>Contrat</span></strong><span> : représente une location associant un client et un véhicule sur une période donnée.</span></p></li></ul><p><span>Ces éléments constituent le cœur fonctionnel de BFB Rental.</span></p><!--EndFragment-->
 </body>
 </html>
