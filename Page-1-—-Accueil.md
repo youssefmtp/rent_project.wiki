@@ -40,7 +40,3 @@ Cette documentation a pour objectifs de :
 - Maven
 - JUnit
 - Mockito
-
-## Dépôt GitHub
-
-[[Accéder au dépôt BFB Rental](https://github.com/youssefmtp/rent_project)](https://github.com/youssefmtp/rent_project)
