@@ -3,9 +3,9 @@
 
 <h3><span>Interfaces</span></h3><p><span>Cette couche gère la communication avec l'extérieur et les interactions avec l'application.</span></p>
 
-<h3><span>Business</span></h3><p><span>Cette couche contient les règles et traitements métier de l'application.</span></p><p><span>Cette couche centralise les principales opérations et validations métier.</span></p>
+<h3><span>Business</span></h3><p><span>Cette couche contient les règles et traitements métier de l'application. Elle centralise les principales opérations et validations métier.</span></p>
 
-<h3><span>Infrastructures</span></h3><p><span>Cette couche gère les aspects techniques et les interactions avec les mécanismes externes.</span></p><p><span>Elle assure notamment la communication avec la base de données.</span></p>
+<h3><span>Infrastructures</span></h3><p><span>Cette couche gère les aspects techniques et les interactions avec les mécanismes externes. Elle assure notamment la communication avec la base de données.</span></p>
 
 
 ```mermaid
