@@ -5,15 +5,16 @@
   "message": "Le véhicule n'est pas disponible.",
   "path": "/v1/contracts"
 }</span></code></pre><h2><span>6. Codes HTTP utilisés</span></h2>
-Code | Signification
--- | --
-200 | Opération réussie
-201 | Ressource créée
-204 | Opération réussie sans contenu
-400 | Requête invalide
-404 | Ressource inexistante
-409 | Conflit métier
-500 | Erreur interne
+
+| Code HTTP | Signification |
+|---|---|
+| `200` | Opération réussie |
+| `201` | Ressource créée |
+| `204` | Opération réussie sans contenu |
+| `400` | Requête invalide ou données incorrectes |
+| `404` | Ressource inexistante |
+| `409` | Conflit avec une règle métier |
+| `500` | Erreur interne du serveur |
 
 <h2><span>7. Conclusion</span></h2><p><span>Une gestion cohérente des exceptions améliore la compréhension de l'API et facilite le traitement des erreurs par les applications clientes.</span></p><!--EndFragment-->
 </body>
