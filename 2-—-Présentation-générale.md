@@ -11,16 +11,17 @@
 
 <html><body>
 <!--StartFragment--><h2><span>4. Technologies utilisées</span></h2>
-Technologie | Utilisation
--- | --
-Java 21 | Langage de programmation
-Spring Boot | Framework applicatif pour développer le backend
-Spring Data JPA | Gestion de la persistance et des accès aux données
-H2 | Base de données relationnelle
-Lombok | Réduction du code répétitif
-Maven | Gestion du projet et des dépendances
-JUnit | Tests unitaires
-Mockito | Simulation des dépendances pour les tests
+
+| Technologie | Utilisation |
+|---|---|
+| Java 21 | Langage de programmation |
+| Spring Boot | Framework applicatif pour développer le backend |
+| Spring Data JPA | Gestion de la persistance et des accès aux données |
+| H2 | Base de données relationnelle |
+| Lombok | Réduction du code répétitif |
+| Maven | Gestion du projet et des dépendances |
+| JUnit | Tests unitaires |
+| Mockito | Simulation des dépendances pour les tests |
 
 <p><span>Ces technologies permettent de développer une application backend structurée, de gérer les données et de vérifier le bon fonctionnement des fonctionnalités grâce aux tests.</span></p><!--EndFragment-->
 </body>
