@@ -55,6 +55,7 @@ flowchart TD
     .build();</span></code></pre>
 
 <h2><span>8. Synthèse</span></h2>
+
 | Pattern | Utilité |
 |---|---|
 | Chain of Responsibility | Organiser les validations |
