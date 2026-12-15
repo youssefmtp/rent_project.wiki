@@ -18,7 +18,23 @@ flowchart TD
 ```
 
 
-<p><strong><span>Avantages :</span></strong></p><ul><li><p><span>Validations séparées.</span></p></li><li><p><span>Ajout de nouvelles règles facilité.</span></p></li><li><p><span>Code plus lisible.</span></p></li><li><p><span>Tests indépendants.</span></p></li></ul><p><span>Si les validateurs ne se transmettent pas réellement le traitement, il s'agit d'une organisation inspirée du pattern plutôt que d'une implémentation stricte.</span></p><h2><span>3. Observer</span></h2><p><span>Le pattern Observer permet à plusieurs composants de réagir à un événement sans être directement dépendants de son émetteur.</span></p><p><span>Exemple : lorsqu'un véhicule tombe en panne, un événement peut être publié et un listener peut déclencher un traitement associé.</span></p><pre><code><span>Déclaration d'une panne
+<p><strong><span>Avantages :</span></strong></p><ul><li><p><span>Validations séparées.</span></p></li><li><p><span>Ajout de nouvelles règles facilité.</span></p></li><li><p><span>Code plus lisible.</span></p></li><li><p><span>Tests indépendants.</span></p></li></ul><p><span>Si les validateurs ne se transmettent pas réellement le traitement, il s'agit d'une organisation inspirée du pattern plutôt que d'une implémentation stricte.</span></p><h2><span>3. Observer</span></h2><p><span>Le pattern Observer permet à plusieurs composants de réagir à un événement sans être directement dépendants de son émetteur.</span></p><p><span>Exemple : lorsqu'un véhicule tombe en panne, un événement peut être publié et un listener peut déclencher un traitement associé.</span></p>
+
+```mermaid
+flowchart TD
+    A["Déclaration d'une panne"]
+    B["Publication d'un événement"]
+    C["Listener"]
+    D["Traitement métier"]
+
+    A --> B
+    B --> C
+    C --> D
+```
+
+
+
+<pre><code><span>Déclaration d'une panne
         |
         v
 Publication d'un événement
