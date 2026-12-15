@@ -52,8 +52,9 @@ flowchart TD
     .vehicle(vehicle)
     .startDate(startDate)
     .endDate(endDate)
-    .build();</span></code></pre><h2><span>8. Singleton</span></h2><p><span>Spring utilise généralement la portée singleton par défaut pour ses beans.</span></p><p><span>Un même composant est alors partagé dans le contexte Spring.</span></p><p><span>Les services doivent rester sans état mutable propre à une requête afin d'éviter les problèmes de concurrence.</span></p><h2><span>9. Synthèse</span></h2>
+    .build();</span></code></pre>
 
+<h2><span>8. Synthèse</span></h2>
 | Pattern | Utilité |
 |---|---|
 | Chain of Responsibility | Organiser les validations |
