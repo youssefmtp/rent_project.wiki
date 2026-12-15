@@ -1,15 +1,20 @@
 <html><body>
 <!--StartFragment--><h1><span>Architecture logicielle</span></h1><h2><span>1. Architecture retenue</span></h2>
 
-BFB Rental adopte une architecture en couches (Layered Architecture), organisée autour de trois couches complémentaires :
+<p>
+  BFB Rental adopte une <strong>architecture en couches (Layered Architecture)</strong>,
+  organisée autour de trois couches complémentaires :
+</p>
 
-Interfaces : gère les échanges avec les utilisateurs et les systèmes externes.
+<ul>
+  <li><strong>Interfaces :</strong> gère les échanges avec les utilisateurs et les systèmes externes.</li>
+  <li><strong>Business :</strong> centralise la logique métier et les règles de gestion de l'application.</li>
+  <li><strong>Infrastructures :</strong> regroupe les composants techniques, notamment ceux liés à la persistance des données et aux événements.</li>
+</ul>
 
-Business : centralise la logique métier et les règles de gestion de l'application.
-
-Infrastructures : regroupe les composants techniques, notamment ceux liés à la persistance des données et aux événements.
-
-Cette organisation permet de séparer les responsabilités et de faciliter la compréhension et la maintenance du code.
+<p>
+  Cette organisation permet de séparer les responsabilités et de faciliter la compréhension et la maintenance du code.
+</p>
 
 <h2><span>2. Schéma de l'architecture</span></h2>
 
