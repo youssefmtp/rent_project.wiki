@@ -1,20 +1,23 @@
 <html><body>
-<!--StartFragment--><h1><span>Design Patterns</span></h1><h2><span>1. Introduction</span></h2><p><span>Les design patterns sont des solutions de conception permettant de résoudre des problèmes récurrents en développement logiciel.</span></p><p><span>Plusieurs patterns ou mécanismes inspirés de ces patterns sont pertinents dans BFB Rental.</span></p><h2><span>2. Chain of Responsibility</span></h2><p><span>Ce pattern permet de faire passer une demande à travers plusieurs traitements successifs.</span></p><p><span>Dans BFB Rental, il peut être utilisé pour organiser les validations avant la création d'un contrat.</span></p><pre><code><span>Création du contrat
-        |
-        v
-Vérification du client
-        |
-        v
-Vérification du véhicule
-        |
-        v
-Vérification des dates
-        |
-        v
-Vérification de disponibilité
-        |
-        v
-Création du contrat</span></code></pre><p><strong><span>Avantages :</span></strong></p><ul><li><p><span>Validations séparées.</span></p></li><li><p><span>Ajout de nouvelles règles facilité.</span></p></li><li><p><span>Code plus lisible.</span></p></li><li><p><span>Tests indépendants.</span></p></li></ul><p><span>Si les validateurs ne se transmettent pas réellement le traitement, il s'agit d'une organisation inspirée du pattern plutôt que d'une implémentation stricte.</span></p><h2><span>3. Observer</span></h2><p><span>Le pattern Observer permet à plusieurs composants de réagir à un événement sans être directement dépendants de son émetteur.</span></p><p><span>Exemple : lorsqu'un véhicule tombe en panne, un événement peut être publié et un listener peut déclencher un traitement associé.</span></p><pre><code><span>Déclaration d'une panne
+<!--StartFragment--><h1><span>Design Patterns</span></h1><h2><span>1. Introduction</span></h2><p><span>Les design patterns sont des solutions de conception permettant de résoudre des problèmes récurrents en développement logiciel.</span></p><p><span>Plusieurs patterns ou mécanismes inspirés de ces patterns sont pertinents dans BFB Rental.</span></p><h2><span>2. Chain of Responsibility</span></h2><p><span>Ce pattern permet de faire passer une demande à travers plusieurs traitements successifs.</span></p><p><span>Dans BFB Rental, il peut être utilisé pour organiser les validations avant la création d'un contrat.</span></p>
+
+```mermaid
+flowchart TD
+    A["Création du contrat"]
+    B["Vérification du client"]
+    C["Vérification du véhicule"]
+    D["Vérification des dates"]
+    E["Vérification de disponibilité"]
+    F["Création du contrat"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+```
+
+<p><strong><span>Avantages :</span></strong></p><ul><li><p><span>Validations séparées.</span></p></li><li><p><span>Ajout de nouvelles règles facilité.</span></p></li><li><p><span>Code plus lisible.</span></p></li><li><p><span>Tests indépendants.</span></p></li></ul><p><span>Si les validateurs ne se transmettent pas réellement le traitement, il s'agit d'une organisation inspirée du pattern plutôt que d'une implémentation stricte.</span></p><h2><span>3. Observer</span></h2><p><span>Le pattern Observer permet à plusieurs composants de réagir à un événement sans être directement dépendants de son émetteur.</span></p><p><span>Exemple : lorsqu'un véhicule tombe en panne, un événement peut être publié et un listener peut déclencher un traitement associé.</span></p><pre><code><span>Déclaration d'une panne
         |
         v
 Publication d'un événement
