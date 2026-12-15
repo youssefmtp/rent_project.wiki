@@ -1,11 +1,19 @@
 <html><body>
-<!--StartFragment--><h1><span>Architecture logicielle</span></h1><h2><span>1. Architecture retenue</span></h2><p><span>BFB Rental adopte une </span><strong><span>architecture en couches (Layered Architecture)</span></strong><span>.</span></p><p><span>Cette architecture sépare l'application en trois couches principales :</span></p><ol start="1"><li><p><span>Interfaces</span></p></li><li><p><span>Business</span></p></li><li><p><span>Infrastructures</span></p></li></ol><p><span>Chaque couche possède une responsabilité précise et contribue à séparer les traitements métier des aspects techniques.</span></p><h2><span>2. Présentation des couches</span></h2>
+<!--StartFragment--><h1><span>Architecture logicielle</span></h1><h2><span>1. Architecture retenue</span></h2>
 
-<h3><span>Interfaces</span></h3><p><span>Cette couche constitue le point d'entrée de l'application. Elle assure les échanges avec les utilisateurs et les systèmes externes, notamment à travers les contrôleurs REST.</span></p>
+BFB Rental adopte une architecture en couches (Layered Architecture), organisée autour de trois couches complémentaires :
 
-<h3><span>Business</span></h3><p><span>Cette couche regroupe la logique métier de l'application. Elle contient les services, les modèles et les validateurs qui mettent en œuvre les règles de gestion et les traitements propres à la location de véhicules.</span></p>
+Interfaces : gère les échanges avec les utilisateurs et les systèmes externes.
 
-<h3><span>Infrastructures</span></h3><p><span>Cette couche regroupe les composants techniques nécessaires au fonctionnement de l'application. Elle assure notamment l'accès à la base de données, la gestion de la persistance et la publication des événements.</span></p>
+Business : centralise la logique métier et les règles de gestion de l'application.
+
+Infrastructures : regroupe les composants techniques, notamment ceux liés à la persistance des données et aux événements.
+
+Cette organisation permet de séparer les responsabilités et de faciliter la compréhension et la maintenance du code.
+
+<h2><span>2. Schéma de l'architecture</span></h2>
+
+Le schéma suivant présente l'organisation des trois couches, leurs principaux composants et leurs interactions au sein de l'application BFB Rental.
 
 ```mermaid
 flowchart TB
