@@ -9,6 +9,6 @@
 | `EN_COURS` | `TERMINE` |
 | `EN_RETARD` | `TERMINE` |
 
-<p><strong><span>Remarque :</span></strong><span> les règles complémentaires proposées doivent être distinguées des règles du besoin déjà définies et validées.</span></p><!--EndFragment-->
+<!--EndFragment-->
 </body>
 </html>
