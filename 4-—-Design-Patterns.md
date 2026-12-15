@@ -34,22 +34,17 @@ flowchart TD
 
 
 
-<pre><code><span>Déclaration d'une panne
-        |
-        v
-Publication d'un événement
-        |
-        v
-Listener
-        |
-        v
-Traitement métier</span></code></pre><p><strong><span>Avantages :</span></strong></p><ul><li><p><span>Découplage.</span></p></li><li><p><span>Extensibilité.</span></p></li><li><p><span>Séparation des traitements.</span></p></li></ul><h2><span>4. State</span></h2><p><span>Le pattern State permet de faire évoluer le comportement d'un objet en fonction de son état.</span></p><p><span>Dans BFB Rental, les contrats peuvent posséder différents statuts.</span></p><p><span>Exemple :</span></p><pre><code><span>En attente
-    |
-    v
-En cours
-    |
-    v
-Terminé</span></code></pre>
+<p><strong><span>Avantages :</span></strong></p><ul><li><p><span>Découplage.</span></p></li><li><p><span>Extensibilité.</span></p></li><li><p><span>Séparation des traitements.</span></p></li></ul><h2><span>4. State</span></h2><p><span>Le pattern State permet de faire évoluer le comportement d'un objet en fonction de son état.</span></p><p><span>Dans BFB Rental, les contrats peuvent posséder différents statuts.</span></p><p><span>Exemple :</span></p>
+
+```mermaid
+flowchart TD
+    A["En attente"]
+    B["En cours"]
+    C["Terminé"]
+
+    A --> B
+    B --> C
+```
 
 
 <p><span>Les transitions doivent être contrôlées afin d'éviter les changements d'état incohérents.</span></p><p><span>Une énumération associée à des méthodes de transition constitue une approche inspirée de State, mais pas nécessairement une implémentation complète du pattern GoF.</span></p><h2><span>5. Repository</span></h2><p><span>Le Repository isole l'accès aux données.</span></p><p><span>Spring Data JPA permet de centraliser les opérations de persistance et d'éviter de disperser les requêtes dans les services métier.</span></p><h2><span>6. DTO et Mapper</span></h2><p><span>Les DTO transportent les données entre l'API et l'application.</span></p><p><span>Les mappers assurent les conversions entre les objets de transfert, les modèles métier et les entités de persistance.</span></p><p><span>Cette séparation réduit le couplage entre les formats d'échange et les structures internes.</span></p><h2><span>7. Builder</span></h2><p><span>Le Builder facilite la construction d'objets complexes.</span></p><p><span>L'annotation Lombok </span><code><span>@Builder</span></code><span>, lorsqu'elle est utilisée, permet de générer automatiquement un constructeur de type Builder.</span></p><p><span>Exemple :</span></p><pre><code><span>Contract contract = Contract.builder()
@@ -58,15 +53,15 @@ Terminé</span></code></pre>
     .startDate(startDate)
     .endDate(endDate)
     .build();</span></code></pre><h2><span>8. Singleton</span></h2><p><span>Spring utilise généralement la portée singleton par défaut pour ses beans.</span></p><p><span>Un même composant est alors partagé dans le contexte Spring.</span></p><p><span>Les services doivent rester sans état mutable propre à une requête afin d'éviter les problèmes de concurrence.</span></p><h2><span>9. Synthèse</span></h2>
-Pattern | Utilité
--- | --
-Chain of Responsibility | Organiser les validations
-Observer | Gérer les événements
-State | Gérer les transitions d'état
-Repository | Isoler la persistance
-DTO / Mapper | Séparer les modèles
-Builder | Construire les objets
-Singleton | Partager les beans Spring
+
+| Pattern | Utilité |
+|---|---|
+| Chain of Responsibility | Organiser les validations |
+| Observer | Gérer les événements |
+| State | Gérer les transitions d'état |
+| Repository | Isoler la persistance |
+| DTO / Mapper | Séparer les modèles |
+| Builder | Faciliter la construction des objets avec Lombok |
 
 <!--EndFragment-->
 </body>
