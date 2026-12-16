@@ -33,6 +33,7 @@ flowchart TB
         SERVICES["Services métier"]
         VALIDATORS["Validateurs"]
         MODELS["Modèles métier"]
+        FACTORIES["Factories de véhicules"]
     end
 
     subgraph INF["Infrastructures"]
@@ -44,6 +45,7 @@ flowchart TB
 
     REST --> SERVICES
     DTO --> REST
+    DTO --> FACTORIES
     LISTENER --> SERVICES
     SCHEDULER --> SERVICES
     SERVICES --> VALIDATORS
@@ -63,6 +65,6 @@ flowchart TB
 | PATCH | Modification du statut d'un véhicule ou d'un contrat |
 | DELETE | Suppression d'un client, d'un véhicule ou d'un contrat |
 
-<p><span>Les échanges avec l'API utilisent des DTO pour séparer les données exposées par les endpoints des modèles métier internes.</span></p><h2><span>6. Avantages et limites</span></h2><p><strong><span>Avantages :</span></strong></p><ul><li><p><span>Architecture lisible.</span></p></li><li><p><span>Responsabilités séparées.</span></p></li><li><p><span>Maintenance facilitée.</span></p></li><li><p><span>Organisation claire des fonctionnalités.</span></p></li><li><p><span>Structure adaptée au périmètre du projet.</span></p></li></ul><p><strong><span>Limites :</span></strong></p><ul><li><p><span>Dépendances directes entre certaines couches.</span></p></li><li><p><span>Couplage des services métier avec les composants de persistance.</span></p></li><li><p><span>Isolation du domaine métier moins forte qu'en architecture hexagonale.</span></p></li><li><p><span>Évolution vers une architecture distribuée nécessitant des adaptations.</span></p></li></ul><h2><span>7. Conclusion</span></h2><p><span>L'architecture en couches retenue répond aux besoins actuels de BFB Rental.</span></p><p><span>La séparation entre les interfaces, la logique métier et les infrastructures permet de conserver une organisation claire et maintenable.</span></p><p><span>Cette architecture constitue une base évolutive, qui pourrait être renforcée à l'avenir par l'introduction de ports et d'adaptateurs ou par une séparation plus poussée des responsabilités.</span></p><!--EndFragment-->
+<p><span>Les échanges avec l'API utilisent des DTO pour séparer les données exposées par les endpoints des modèles métier internes.</span></p><p><span>Un véhicule est une voiture (</span><code><span>CAR</span></code><span>) ou une moto (</span><code><span>MOTORCYCLE</span></code><span>), selon le champ </span><code><span>type</span></code><span> de la requête. Le mapper REST confie sa création à la factory du type demandé, ce qui évite de dupliquer cette logique dans les contrôleurs et les services.</span></p><h2><span>6. Avantages et limites</span></h2><p><strong><span>Avantages :</span></strong></p><ul><li><p><span>Architecture lisible.</span></p></li><li><p><span>Responsabilités séparées.</span></p></li><li><p><span>Maintenance facilitée.</span></p></li><li><p><span>Organisation claire des fonctionnalités.</span></p></li><li><p><span>Structure adaptée au périmètre du projet.</span></p></li></ul><p><strong><span>Limites :</span></strong></p><ul><li><p><span>Dépendances directes entre certaines couches.</span></p></li><li><p><span>Couplage des services métier avec les composants de persistance.</span></p></li><li><p><span>Isolation du domaine métier moins forte qu'en architecture hexagonale.</span></p></li><li><p><span>Évolution vers une architecture distribuée nécessitant des adaptations.</span></p></li></ul><h2><span>7. Conclusion</span></h2><p><span>L'architecture en couches retenue répond aux besoins actuels de BFB Rental.</span></p><p><span>La séparation entre les interfaces, la logique métier et les infrastructures permet de conserver une organisation claire et maintenable.</span></p><p><span>Cette architecture constitue une base évolutive, qui pourrait être renforcée à l'avenir par l'introduction de ports et d'adaptateurs ou par une séparation plus poussée des responsabilités.</span></p><!--EndFragment-->
 </body>
 </html>
