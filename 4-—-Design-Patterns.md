@@ -33,7 +33,7 @@ flowchart TD
     C --> D
 ```
 
-<p><strong><span>Avantages :</span></strong></p><ul><li><p><span>Découplage.</span></p></li><li><p><span>Extensibilité.</span></p></li><li><p><span>Séparation des traitements.</span></p></li></ul><h2><span>4. Builder</span></h2><p><span>Le Builder facilite la construction d'objets comportant de nombreux champs.</span></p><p><span>Il est généré par Lombok (</span><code><span>@SuperBuilder</span></code><span> sur la hiérarchie des véhicules) : le code n'est pas écrit à la main, mais le choix de l'utiliser est volontaire.</span></p><p><span>Exemple :</span></p><pre><code><span>Car car = Car.builder()
+<p><strong><span>Avantages :</span></strong></p><ul><li><p><span>Découplage.</span></p></li><li><p><span>Extensibilité.</span></p></li><li><p><span>Séparation des traitements.</span></p></li></ul><h2><span>4. Builder</span></h2><p><span>Le Builder facilite la construction d'objets comportant de nombreux champs.</span></p><p><span>Il est généré par Lombok (</span><code><span>@SuperBuilder</span></code><span>).</span></p><p><span>Exemple :</span></p><pre><code><span>Car car = Car.builder()
     .brand("Renault")
     .model("Clio")
     .registrationNumber("AB-123-CD")
