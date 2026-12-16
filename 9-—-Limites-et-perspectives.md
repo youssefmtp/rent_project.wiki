@@ -80,6 +80,8 @@ Une attention particulière devrait être portée :
 
 Le projet utilise déjà des transactions et un verrouillage lors de certaines opérations sur les véhicules. Ces mécanismes pourraient être approfondis pour garantir la cohérence des réservations dans un contexte de forte concurrence.
 
+Les voitures et les motos partagent une seule table (héritage JPA `SINGLE_TABLE`) : les colonnes propres à un type restent vides pour l'autre. Avec davantage de types ou de champs spécifiques, une stratégie à tables jointes serait à étudier.
+
 ## 7. Sécurité
 
 Des mécanismes d'authentification et d'autorisation pourraient être ajoutés afin de sécuriser l'accès à l'API.
