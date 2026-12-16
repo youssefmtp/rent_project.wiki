@@ -24,14 +24,11 @@
 
 <h2><span>6. Mesure de la couverture des tests</span></h2><p><span>La couverture des tests permet d'évaluer la proportion du code exécutée pendant les tests automatisés.</span></p><p><span>Elle peut notamment être mesurée à partir de plusieurs indicateurs :</span></p><ul><li><p><strong><span>Instructions</span></strong><span> : proportion des instructions exécutées.</span></p></li><li><p><strong><span>Branches</span></strong><span> : proportion des branches conditionnelles parcourues.</span></p></li><li><p><strong><span>Méthodes</span></strong><span> : proportion des méthodes exécutées.</span></p></li><li><p><strong><span>Lignes</span></strong><span> : proportion des lignes de code couvertes.</span></p></li></ul><p><span>Le rapport de couverture permet d'identifier les parties du projet qui sont suffisamment testées et celles qui nécessitent des tests supplémentaires.</span></p>
 
-
-## 6. Mesure de la couverture des tests
-
-La couverture des tests est mesurée à l'aide de JaCoCo.
+Dans notre projet, la couverture des tests est mesurée à l'aide de JaCoCo.
 
 Cet outil permet d'évaluer la proportion du code exécutée lors des tests automatisés, notamment au niveau des instructions, des branches, des lignes et des méthodes.
 
-<img width="896" height="305" alt="image" src="https://github.com/user-attachments/assets/8db54d57-6121-475f-90bd-db6d1b07ac91" />
+<img width="1178" height="267" alt="image" src="https://github.com/user-attachments/assets/7c1269f8-3107-428f-99c7-fc378923d7bf" />
 
 <blockquote><p><span>La couverture constitue un indicateur de qualité, mais un taux élevé ne garantit pas à lui seul l'absence de défauts.</span></p></blockquote>
 
