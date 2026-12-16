@@ -53,7 +53,7 @@ La couverture pourrait néanmoins être améliorée avec :
 
 L'utilisation de JaCoCo permet également de mesurer la couverture du code et d'identifier les parties qui nécessitent davantage de tests.
 
-## 7. Sécurité
+## 5. Sécurité
 
 Des mécanismes d'authentification et d'autorisation pourraient être ajoutés afin de sécuriser l'accès à l'API.
 
@@ -64,7 +64,7 @@ Spring Security pourrait notamment être étudié pour gérer :
 - La protection des endpoints REST.
 - Le contrôle des opérations selon les droits des utilisateurs.
 
-## 8. Conclusion
+## 6. Conclusion
 
 Ces perspectives permettraient de faire évoluer BFB Rental progressivement, sans remettre en cause les bases de son organisation actuelle.
 
