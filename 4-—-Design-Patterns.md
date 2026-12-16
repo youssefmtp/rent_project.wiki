@@ -1,24 +1,25 @@
 <html><body>
-<!--StartFragment--><h1><span>Design Patterns</span></h1><h2><span>1. Introduction</span></h2><p><span>Les design patterns sont des solutions de conception permettant de résoudre des problèmes récurrents en développement logiciel.</span></p><p><span>Plusieurs patterns ou mécanismes inspirés de ces patterns sont pertinents dans BFB Rental.</span></p><h2><span>2. Chain of Responsibility</span></h2><p><span>Ce pattern permet de faire passer une demande à travers plusieurs traitements successifs.</span></p><p><span>Dans BFB Rental, il peut être utilisé pour organiser les validations avant la création d'un contrat.</span></p>
+<!--StartFragment--><h1><span>Design Patterns</span></h1><h2><span>1. Introduction</span></h2><p><span>Les design patterns sont des solutions de conception permettant de résoudre des problèmes récurrents en développement logiciel.</span></p><p><span>Seuls sont listés ici les patterns que l'équipe a choisi de mettre en œuvre. Les mécanismes fournis par défaut par Spring (singleton des beans, repositories Spring Data JPA) ne sont pas présentés comme des patterns du projet, pas plus que les DTO et les mappers.</span></p><h2><span>2. Factory Method</span></h2><p><span>Ce pattern délègue la création d'un objet à une fabrique, afin que le code appelant ne connaisse pas la classe concrète instanciée.</span></p><p><span>Dans BFB Rental, </span><code><span>Car</span></code><span> et </span><code><span>Motorcycle</span></code><span> héritent de la classe abstraite </span><code><span>Vehicle</span></code><span> et sont créées par une fabrique dédiée :</span></p><ul><li><p><code><span>VehicleFactory</span></code><span> : interface (</span><code><span>type()</span></code><span> et </span><code><span>create(spec)</span></code><span>).</span></p></li><li><p><code><span>CarFactory</span></code><span> et </span><code><span>MotorcycleFactory</span></code><span> : une implémentation par type, qui contrôle le champ propre au type (nombre de portes, cylindrée).</span></p></li><li><p><code><span>VehicleFactoryRegistry</span></code><span> : Spring injecte toutes les fabriques et le registre choisit celle du </span><code><span>VehicleType</span></code><span> demandé.</span></p></li></ul>
 
 ```mermaid
 flowchart TD
-    A["Création du contrat"]
-    B["Vérification du client"]
-    C["Vérification du véhicule"]
-    D["Vérification des dates"]
-    E["Vérification de disponibilité"]
-    F["Création du contrat"]
+    A["Requête POST /vehicles (type CAR ou MOTORCYCLE)"]
+    B["VehicleDtoMapper"]
+    C["VehicleFactoryRegistry"]
+    D["CarFactory"]
+    E["MotorcycleFactory"]
+    F["Car"]
+    G["Motorcycle"]
 
-    A ~~~ B
-    B ~~~ C
-    C ~~~ D
-    D ~~~ E
-    E ~~~ F
+    A --> B
+    B --> C
+    C --> D
+    C --> E
+    D --> F
+    E --> G
 ```
 
-
-<p><strong><span>Avantages :</span></strong></p><ul><li><p><span>Validations séparées.</span></p></li><li><p><span>Ajout de nouvelles règles facilité.</span></p></li><li><p><span>Code plus lisible.</span></p></li><li><p><span>Tests indépendants.</span></p></li></ul><p><span>Si les validateurs ne se transmettent pas réellement le traitement, il s'agit d'une organisation inspirée du pattern plutôt que d'une implémentation stricte.</span></p><h2><span>3. Observer</span></h2><p><span>Le pattern Observer permet à plusieurs composants de réagir à un événement sans être directement dépendants de son émetteur.</span></p><p><span>Exemple : lorsqu'un véhicule tombe en panne, un événement peut être publié et un listener peut déclencher un traitement associé.</span></p>
+<p><strong><span>Avantages :</span></strong></p><ul><li><p><span>Les services travaillent avec </span><code><span>Vehicle</span></code><span> sans connaître le type concret.</span></p></li><li><p><span>Ajouter un type de véhicule revient à ajouter une classe et sa fabrique.</span></p></li><li><p><span>Les règles propres à chaque type sont regroupées dans sa fabrique.</span></p></li></ul><h2><span>3. Observer</span></h2><p><span>Le pattern Observer permet à plusieurs composants de réagir à un événement sans être directement dépendants de son émetteur.</span></p><p><span>Exemple : lorsqu'un véhicule tombe en panne, un événement est publié (</span><code><span>VehicleEventPublisher</span></code><span>) et un listener (</span><code><span>VehicleBreakdownListener</span></code><span>) déclenche le traitement associé.</span></p>
 
 ```mermaid
 flowchart TD
@@ -32,39 +33,21 @@ flowchart TD
     C --> D
 ```
 
-
-
-<p><strong><span>Avantages :</span></strong></p><ul><li><p><span>Découplage.</span></p></li><li><p><span>Extensibilité.</span></p></li><li><p><span>Séparation des traitements.</span></p></li></ul><h2><span>4. State</span></h2><p><span>Le pattern State permet de faire évoluer le comportement d'un objet en fonction de son état.</span></p><p><span>Dans BFB Rental, les contrats peuvent posséder différents statuts.</span></p><p><span>Exemple :</span></p>
-
-```mermaid
-flowchart TD
-    A["En attente"]
-    B["En cours"]
-    C["Terminé"]
-
-    A --> B
-    B --> C
-```
-
-
-<p><span>Les transitions doivent être contrôlées afin d'éviter les changements d'état incohérents.</span></p><p><span>Une énumération associée à des méthodes de transition constitue une approche inspirée de State, mais pas nécessairement une implémentation complète du pattern GoF.</span></p><h2><span>5. Repository</span></h2><p><span>Le Repository isole l'accès aux données.</span></p><p><span>Spring Data JPA permet de centraliser les opérations de persistance et d'éviter de disperser les requêtes dans les services métier.</span></p><h2><span>6. DTO et Mapper</span></h2><p><span>Les DTO transportent les données entre l'API et l'application.</span></p><p><span>Les mappers assurent les conversions entre les objets de transfert, les modèles métier et les entités de persistance.</span></p><p><span>Cette séparation réduit le couplage entre les formats d'échange et les structures internes.</span></p><h2><span>7. Builder</span></h2><p><span>Le Builder facilite la construction d'objets complexes.</span></p><p><span>L'annotation Lombok </span><code><span>@Builder</span></code><span>, lorsqu'elle est utilisée, permet de générer automatiquement un constructeur de type Builder.</span></p><p><span>Exemple :</span></p><pre><code><span>Contract contract = Contract.builder()
-    .client(client)
-    .vehicle(vehicle)
-    .startDate(startDate)
-    .endDate(endDate)
+<p><strong><span>Avantages :</span></strong></p><ul><li><p><span>Découplage.</span></p></li><li><p><span>Extensibilité.</span></p></li><li><p><span>Séparation des traitements.</span></p></li></ul><h2><span>4. Builder</span></h2><p><span>Le Builder facilite la construction d'objets comportant de nombreux champs.</span></p><p><span>Il est généré par Lombok (</span><code><span>@SuperBuilder</span></code><span> sur la hiérarchie des véhicules) : le code n'est pas écrit à la main, mais le choix de l'utiliser est volontaire.</span></p><p><span>Exemple :</span></p><pre><code><span>Car car = Car.builder()
+    .brand("Renault")
+    .model("Clio")
+    .registrationNumber("AB-123-CD")
+    .doorCount(5)
     .build();</span></code></pre>
 
-<h2><span>8. Synthèse</span></h2>
+<p><span>Lombok ne générant pas </span><code><span>toBuilder()</span></code><span> sur la classe abstraite </span><code><span>Vehicle</span></code><span>, les copies modifiées d'un véhicule passent par les méthodes </span><code><span>withId</span></code><span>, </span><code><span>withRegistrationNumber</span></code><span> et </span><code><span>withStatus</span></code><span>, implémentées dans </span><code><span>Car</span></code><span> et </span><code><span>Motorcycle</span></code><span>.</span></p><h2><span>5. Synthèse</span></h2>
 
 | Pattern | Utilité |
 |---|---|
-| Chain of Responsibility | Organiser les validations |
-| Observer | Gérer les événements |
-| State | Gérer les transitions d'état |
-| Repository | Isoler la persistance |
-| DTO / Mapper | Séparer les modèles |
-| Builder | Faciliter la construction des objets avec Lombok |
+| Factory Method | Créer une voiture ou une moto selon le type demandé |
+| Observer | Gérer les événements (panne d'un véhicule) |
+| Builder | Faciliter la construction des objets (généré par Lombok) |
 
-<!--EndFragment-->
+<h2><span>6. Ce qui n'est pas retenu comme pattern</span></h2><ul><li><p><span>Singleton, Repository : fournis par défaut par Spring et Spring Data JPA.</span></p></li><li><p><span>DTO et Mapper : simples objets de transfert et de conversion.</span></p></li><li><p><span>Validateurs : tous sont exécutés et leurs erreurs agrégées, ce qui n'est pas une chaîne de responsabilité.</span></p></li><li><p><span>Statuts des contrats : une table de transitions autorisées (</span><code><span>canTransitionTo</span></code><span>), pas le pattern State du GoF.</span></p></li></ul><!--EndFragment-->
 </body>
 </html>
