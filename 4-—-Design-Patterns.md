@@ -48,6 +48,6 @@ flowchart TD
 | Observer | Gérer les événements (panne d'un véhicule) |
 | Builder | Faciliter la construction des objets (généré par Lombok) |
 
-<h2><span>6. Ce qui n'est pas retenu comme pattern</span></h2><ul><li><p><span>Singleton, Repository : fournis par défaut par Spring et Spring Data JPA.</span></p></li><li><p><span>DTO et Mapper : simples objets de transfert et de conversion.</span></p></li><li><p><span>Validateurs : tous sont exécutés et leurs erreurs agrégées, ce qui n'est pas une chaîne de responsabilité.</span></p></li><li><p><span>Statuts des contrats : une table de transitions autorisées (</span><code><span>canTransitionTo</span></code><span>), pas le pattern State du GoF.</span></p></li></ul><!--EndFragment-->
+<!--EndFragment-->
 </body>
 </html>
